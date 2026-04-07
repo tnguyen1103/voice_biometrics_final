@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoiceGuard — Voice Biometrics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <canvas id="spiderCanvas"></canvas>
+
+  <div id="pageContainer">
+
+    <!-- ─── SLIDE 1: Landing ──────────────────────────────────────── -->
+    <section class="slide" id="slide-home">
+      <div class="home-content">
+        <div class="home-badge">BIOMETRIC SECURITY</div>
+        <h1>Voice<span class="accent">Guard</span></h1>
+        <p class="tagline">Identity through sound.<br>Secured by your unique voice.</p>
+        <button class="cta-btn" id="btnGoEnroll">
+          <span class="btn-icon">◈</span> Enroll Your Voice
+        </button>
+        <div class="home-hint">No passwords. No tokens. Just you.</div>
+      </div>
+      <div class="slide-nav-hint">SCROLL OR CLICK TO BEGIN →</div>
+    </section>
+
+    <!-- ─── SLIDE 2: Enroll ───────────────────────────────────────── -->
+    <section class="slide" id="slide-enroll">
+      <div class="slide-inner">
+        <div class="panel left-panel">
+          <div class="panel-label">STEP 1 OF 2</div>
+          <h2>Enroll <span class="accent">Voice</span></h2>
+          <p class="panel-desc">
+            Record a clear voice sample of at least <strong>3 seconds</strong>.<br>
+            Speak naturally — count aloud, read a sentence, or say your name.
+          </p>
+
+          <button class="record-btn" id="enrollRecord">
+            <span class="rec-dot"></span>
+            <span class="rec-label">Start Recording</span>
+          </button>
+
+          <div class="timer-row">
+            <div class="timer" id="enrollTimer">0s</div>
+            <div class="timer-bar-wrap"><div class="timer-bar" id="enrollBar"></div></div>
+          </div>
+
+          <div class="waveform" id="enrollWave">
+            <div class="wave-idle">Waiting for audio…</div>
+          </div>
+
+          <div class="panel-actions">
+            <button class="nav-link" id="btnGoVerify" disabled>
+              Continue to Verify →
+            </button>
+          </div>
+        </div>
+
+        <div class="panel right-panel">
+          <div class="result-box" id="enrollResult">
+            <div class="result-placeholder">
+              <div class="result-icon">◈</div>
+              <div class="result-text">Record your voice<br>to enroll</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SLIDE 3: Verify ───────────────────────────────────────── -->
+    <section class="slide" id="slide-verify">
+      <div class="slide-inner">
+        <div class="panel left-panel">
+          <div class="panel-label">STEP 2 OF 2</div>
+          <h2>Verify <span class="accent">Identity</span></h2>
+          <p class="panel-desc">
+            Speak again to verify your identity against<br>
+            the enrolled voice profile.
+          </p>
+
+          <button class="record-btn" id="verifyRecord">
+            <span class="rec-dot"></span>
+            <span class="rec-label">Start Recording</span>
+          </button>
+
+          <div class="timer-row">
+            <div class="timer" id="verifyTimer">0s</div>
+            <div class="timer-bar-wrap"><div class="timer-bar" id="verifyBar"></div></div>
+          </div>
+
+          <div class="waveform" id="verifyWave">
+            <div class="wave-idle">Waiting for audio…</div>
+          </div>
+
+          <div class="panel-actions">
+            <button class="nav-link" id="btnGoBack">← Re-enroll</button>
+          </div>
+        </div>
+
+        <div class="panel right-panel">
+          <div class="result-box" id="verifyResult">
+            <div class="result-placeholder">
+              <div class="result-icon">◈</div>
+              <div class="result-text">Record your voice<br>to verify identity</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /pageContainer -->
+
+  <script src="spider.js"></script>
+  <script src="recorder.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
